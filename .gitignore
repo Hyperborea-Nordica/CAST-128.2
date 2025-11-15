@@ -1,0 +1,38 @@
+# Compiled files
+*.o
+*.exe
+*.out
+*.app
+
+# Test files
+test_*.txt
+test_*.bin
+test_*.enc
+_quick_test.*
+
+# Build artifacts
+cast128
+cast128.exe
+casttest
+casttest.exe
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Backup files
+*.bak
+*.backup
+*~
+
+# Encrypted test files
+*.enc
+

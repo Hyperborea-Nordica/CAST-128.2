@@ -1,0 +1,60 @@
+# CAST-128 CLI Utility for Windows
+# Makefile for MinGW/GCC on Windows
+
+CC = gcc
+CFLAGS = -O2 -Wall -Wextra -std=c99 -D_CRT_SECURE_NO_WARNINGS
+LDFLAGS = 
+
+# Executable name
+TARGET = cast128.exe
+TEST_TARGET = casttest.exe
+
+# Object files
+OBJS = cast.o cast_cli.o
+TEST_OBJS = cast.o casttest.o
+
+# Default target
+all: $(TARGET)
+
+# Build main CLI utility
+$(TARGET): $(OBJS)
+	$(CC) $(CFLAGS) -o $(TARGET) $(OBJS) $(LDFLAGS)
+	@echo.
+	@echo ====================================
+	@echo Сборка завершена успешно!
+	@echo Исполняемый файл: $(TARGET)
+	@echo ====================================
+
+# Build test program
+test: $(TEST_TARGET)
+	@echo.
+	@echo Запуск тестов...
+	@.\$(TEST_TARGET)
+
+$(TEST_TARGET): $(TEST_OBJS)
+	$(CC) $(CFLAGS) -o $(TEST_TARGET) $(TEST_OBJS) $(LDFLAGS)
+
+# Compile object files
+cast.o: cast.c cast.h cast_sboxes.h
+	$(CC) $(CFLAGS) -c cast.c
+
+cast_cli.o: cast_cli.c cast.h
+	$(CC) $(CFLAGS) -c cast_cli.c
+
+casttest.o: casttest.c cast.h
+	$(CC) $(CFLAGS) -c casttest.c
+
+# Clean build artifacts
+clean:
+	del /Q *.o *.exe 2>nul
+
+# Install to system (optional)
+install: $(TARGET)
+	@if not exist "%USERPROFILE%\bin" mkdir "%USERPROFILE%\bin"
+	copy $(TARGET) "%USERPROFILE%\bin\"
+	@echo.
+	@echo Утилита установлена в %USERPROFILE%\bin
+	@echo Убедитесь, что этот путь добавлен в PATH
+
+.PHONY: all test clean install
+
